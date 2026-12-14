@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1310" width="1120" height="1310" font-family="Segoe UI, Calibri, Arial, sans-serif">
+<style>
+  .baslik{ font-size:29px; font-weight:700; fill:#10304f; }
+  .alt   { font-size:14.5px; fill:#55636f; }
+  .kutu  { fill:#eef4fa; stroke:#2c6ca8; stroke-width:2; rx:8; }
+  .kutu2 { fill:#ffffff; stroke:#9db4c8; stroke-width:2; rx:8; }
+  .giris { fill:#10304f; rx:8; }
+  .cikis { fill:#eaf6ec; stroke:#2e8b45; stroke-width:2.5; rx:8; }
+  .karar { fill:#fdf3e0; stroke:#e08a10; stroke-width:2.5; rx:8; }
+  .kal   { fill:#f3eefa; stroke:#7a5aa8; stroke-width:2; rx:8; }
+  .red   { fill:#fdeeee; stroke:#c0392b; stroke-width:2; rx:8; }
+  .ok    { fill:#eaf6ec; stroke:#2e8b45; stroke-width:2; rx:8; }
+  .t     { font-size:17.5px; font-weight:600; fill:#10304f; }
+  .tb    { font-size:17.5px; font-weight:600; fill:#ffffff; }
+  .n     { font-size:13px; fill:#55636f; }
+  .nb    { font-size:13px; fill:#b9cde0; }
+  .fn    { font-family:Consolas,"Courier New",monospace; font-size:13px;
+           font-weight:700; fill:#7a3f9e; }
+  .fnb   { font-family:Consolas,"Courier New",monospace; font-size:13px;
+           font-weight:700; fill:#8fd4f5; }
+  .ety   { font-size:12.5px; font-weight:600; fill:#7f8f9d; }
+  .cizgi { stroke:#5b7186; stroke-width:2.4; fill:none; marker-end:url(#a1); }
+  .cizgiK{ stroke:#c0392b; stroke-width:2.4; fill:none; marker-end:url(#a2); }
+  .cizgiM{ stroke:#7a5aa8; stroke-width:2.2; fill:none; stroke-dasharray:6 4;
+           marker-end:url(#a3); }
+  .dongu { stroke:#9db4c8; stroke-width:2.2; fill:none; stroke-dasharray:7 5;
+           marker-end:url(#a4); }
+</style>
+<defs>
+  <marker id="a1" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0,1 L10,5.5 L0,10 z" fill="#5b7186"/></marker>
+  <marker id="a2" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0,1 L10,5.5 L0,10 z" fill="#c0392b"/></marker>
+  <marker id="a3" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0,1 L10,5.5 L0,10 z" fill="#7a5aa8"/></marker>
+  <marker id="a4" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto"><path d="M0,1 L10,5.5 L0,10 z" fill="#9db4c8"/></marker>
+</defs>
+
+<rect x="0" y="0" width="1120" height="1310" fill="#ffffff"/>
+
+<text class="baslik" x="60" y="50">Parça Ölçüm Sistemi — Akış Diyagramı</text>
+<text class="alt" x="60" y="77">Her kare bu adımlardan geçer · mor yazılar <tspan class="fn">parca_olcum.py</tspan> içindeki fonksiyon adlarıdır</text>
+<line x1="60" y1="93" x2="1060" y2="93" stroke="#10304f" stroke-width="2.5"/>
+
+<!-- KAMERA -->
+<rect class="giris" x="330" y="112" width="460" height="78"/>
+<text class="tb" x="560" y="139" text-anchor="middle">KAMERA — Daheng Galaxy</text>
+<text class="nb" x="560" y="159" text-anchor="middle">otomatik pozlama ve kazanç KAPALI · sürekli akış</text>
+<text class="fnb" x="560" y="180" text-anchor="middle">GalaxyKaynak.oku()</text>
+<path class="cizgi" d="M560,190 L560,212"/>
+
+<!-- Bayer -->
+<rect class="kutu" x="330" y="214" width="460" height="74"/>
+<text class="t" x="560" y="240" text-anchor="middle">Bayer mozaiği → gri görüntü</text>
+<text class="n" x="560" y="259" text-anchor="middle">ara renkli görüntü üretilmez — 3.9 kat hızlı</text>
+<text class="fn" x="560" y="279" text-anchor="middle">GalaxyKaynak._bayer_kodu()</text>
+<path class="cizgi" d="M560,288 L560,310"/>
+
+<!-- Calisma alani -->
+<rect class="kutu" x="330" y="312" width="460" height="74"/>
+<text class="t" x="560" y="338" text-anchor="middle">Beyaz çalışma alanını bul ve kırp</text>
+<text class="n" x="560" y="357" text-anchor="middle">kenardaki karanlık bölgeler nesne sanılmasın</text>
+<text class="fn" x="560" y="377" text-anchor="middle">calisma_alani_bul() → alani_uygula()</text>
+<path class="cizgi" d="M560,386 L560,408"/>
+
+<!-- ikili_goruntu -->
+<rect class="kutu" x="330" y="410" width="460" height="112"/>
+<text class="t" x="560" y="436" text-anchor="middle">Siyah-beyaz maske üret</text>
+<text class="n" x="366" y="458">1 · Gauss bulanıklaştırma — gürültüyü yumuşat</text>
+<text class="n" x="366" y="477">2 · Otsu eşikleme (+ eşik kayması) — sınırı belirle</text>
+<text class="n" x="366" y="496">3 · Morfolojik açma/kapama — lekeleri sil</text>
+<text class="fn" x="560" y="515" text-anchor="middle">ikili_goruntu()</text>
+<path class="cizgi" d="M560,522 L560,544"/>
+
+<!-- Kontur -->
+<rect class="kutu" x="330" y="546" width="460" height="84"/>
+<text class="t" x="560" y="572" text-anchor="middle">Kontur bulma — RETR_CCOMP</text>
+<text class="n" x="560" y="591" text-anchor="middle">seviye 1 = parçanın dış sınırı</text>
+<text class="n" x="560" y="609" text-anchor="middle">seviye 2 = içindeki DELİK</text>
+<text class="fn" x="560" y="626" text-anchor="middle">analiz()</text>
+<path class="cizgi" d="M560,630 L560,652"/>
+
+<!-- Karar -->
+<rect class="karar" x="285" y="654" width="550" height="88"/>
+<text class="t" x="560" y="680" text-anchor="middle">ŞEKİL TANIMA + DOĞRULAMA</text>
+<text class="n" x="560" y="699" text-anchor="middle">önce doluluk oranıyla aday belirlenir, sonra doğrulanır</text>
+<text class="n" x="560" y="717" text-anchor="middle">doğrulama olmasa her nesne ikisinden birine atanırdı</text>
+<text class="fn" x="560" y="735" text-anchor="middle">sekil_belirle() · _elips_sapmasi()</text>
+
+<path class="cizgi" d="M560,742 L560,764 L215,764 L215,788"/>
+<path class="cizgi" d="M560,742 L560,788"/>
+<path class="cizgiK" d="M560,742 L560,764 L905,764 L905,788"/>
+
+<!-- Dallar -->
+<rect class="ok" x="60" y="790" width="310" height="92"/>
+<text class="t" x="215" y="816" text-anchor="middle">DAİRE</text>
+<text class="n" x="215" y="835" text-anchor="middle">elipsten sapma ≤ 0.018</text>
+<text class="n" x="215" y="853" text-anchor="middle">altıgen somun buradan elenir</text>
+<text class="fn" x="215" y="872" text-anchor="middle">_elips_olc()</text>
+
+<rect class="ok" x="405" y="790" width="310" height="92"/>
+<text class="t" x="560" y="816" text-anchor="middle">DÖRTGEN</text>
+<text class="n" x="560" y="835" text-anchor="middle">doluluk ≥ 0.88 ve</text>
+<text class="n" x="560" y="853" text-anchor="middle">tam 4 köşe, dışbükey</text>
+<text class="fn" x="560" y="872" text-anchor="middle">cv2.minAreaRect()</text>
+
+<rect class="red" x="750" y="790" width="310" height="92"/>
+<text class="t" x="905" y="816" text-anchor="middle" fill="#a5271b">DİĞER</text>
+<text class="n" x="905" y="835" text-anchor="middle">üçgen, altıgen, düzensiz…</text>
+<text class="n" x="905" y="853" text-anchor="middle">hiç işlenmez, ekrana yazı çıkmaz</text>
+<text class="fn" x="905" y="872" text-anchor="middle" fill="#a5271b">continue</text>
+
+<path class="cizgi" d="M215,882 L215,906 L560,906 L560,928"/>
+<path class="cizgi" d="M560,882 L560,928"/>
+
+<!-- Olcum -->
+<rect class="kutu" x="330" y="930" width="460" height="86"/>
+<text class="t" x="560" y="956" text-anchor="middle">ÖLÇÜM — piksel cinsinden</text>
+<text class="n" x="560" y="975" text-anchor="middle">daire → fitEllipse · dörtgen → minAreaRect</text>
+<text class="n" x="560" y="993" text-anchor="middle">gürültüye dayanıklı, döndürmeye duyarsız</text>
+<text class="fn" x="560" y="1011" text-anchor="middle">analiz()</text>
+<path class="cizgi" d="M560,1016 L560,1038"/>
+
+<!-- mm -->
+<rect class="kutu2" x="330" y="1040" width="460" height="76"/>
+<text class="t" x="560" y="1066" text-anchor="middle">piksel → MİLİMETRE</text>
+<text class="n" x="560" y="1085" text-anchor="middle">ölçü = piksel ÷ (px/mm katsayısı)</text>
+<text class="fn" x="560" y="1105" text-anchor="middle">Kalibrasyon.mm()</text>
+<path class="cizgi" d="M560,1116 L560,1138"/>
+
+<!-- Kalibrasyon -->
+<rect class="kal" x="830" y="1028" width="230" height="100"/>
+<text class="t" x="945" y="1054" text-anchor="middle" fill="#5b3f86">KALİBRASYON</text>
+<text class="n" x="945" y="1073" text-anchor="middle">bir kez yapılır</text>
+<text class="n" x="945" y="1091" text-anchor="middle">kalibrasyon.json</text>
+<text class="fn" x="945" y="1111" text-anchor="middle">kalibre_et()</text>
+<path class="cizgiM" d="M830,1078 L796,1078"/>
+
+<!-- Cizim -->
+<rect class="cikis" x="330" y="1140" width="460" height="92"/>
+<text class="t" x="560" y="1166" text-anchor="middle" fill="#24703a">EKRANA YEŞİL ÇİZ</text>
+<text class="n" x="560" y="1185" text-anchor="middle">daire → dış çap + iç çap</text>
+<text class="n" x="560" y="1203" text-anchor="middle">dörtgen → 4 köşe (K1–K4) + iç çap</text>
+<text class="fn" x="560" y="1222" text-anchor="middle">isaretle() → Uygulama._guncelle()</text>
+
+<!-- Dongu -->
+<path class="dongu" d="M330,1186 L38,1186 L38,145 L326,145"/>
+<text class="ety" x="52" y="700" transform="rotate(-90 52 700)" text-anchor="middle">sonraki kare — Uygulama._dongu()</text>
+
+</svg>

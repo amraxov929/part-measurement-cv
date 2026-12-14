@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+# Makineye ozel kalibrasyon dosyalari
+kalibrasyon.json
+lens.json
